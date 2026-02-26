@@ -1,35 +1,34 @@
-// let input = document.querySelector("#value");
-// let button = document.querySelector("#bttn");
-// let list = document.querySelector("#taskList");
+ let input = document.querySelector("#taskInput")
+ let button = document.querySelector("#addBtn")
+ let list = document.querySelector("#Listoftasks")
 
+ //event handling 
 
-let input = document.querySelector("#taskInput");
-let button = document.querySelector("#addBtn");
-let list = document.querySelector("#taskList");
-
-
-button.addEventListener("click", function () {
-
-    let taskValue = input.value;
-    
-    if (taskValue.trim() === "") {
-        alert("Please enter a task!");
+ button.addEventListener("click",function(){
+    if(input.value.trim() === ""){
+        alert("Input is Required:")
         return;
     }
+   
 
     let li = document.createElement("li");
+    li.innerText = input.value;
 
-    li.innerText = taskValue;
 
-    li.style.backgroundColor = "#d4edda";
-    li.style.padding = "8px";
-    li.style.borderRadius = "5px";  
-    li.setAttribute("class", "task-item");
-
+    li.setAttribute("class", "task-item")
     list.append(li);
+    
 
-    li.addEventListener("click", function () {
+    li.addEventListener("click",function(){
         li.remove();
-    });   
-    input.value = "";
+    });
+    
+
+    input.value= "";
+
+ });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        button.click();
+    }
 });
